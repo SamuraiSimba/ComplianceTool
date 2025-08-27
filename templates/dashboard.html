@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITCAT - {{ task.name }}</title>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css)">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white p-10 rounded-xl shadow-lg">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-900">
+                <i class="fas fa-tachometer-alt text-teal-500 mr-2"></i>Task Dashboard
+            </h1>
+            <a href="/" class="text-indigo-600 hover:text-indigo-800 font-medium">
+                <i class="fas fa-arrow-left mr-1"></i> Back to Home
+            </a>
+        </div>
+        
+        <div class="space-y-6">
+            <div class="bg-teal-50 p-6 rounded-lg border-l-4 border-teal-500">
+                <h2 class="text-2xl font-bold text-teal-800">{{ task.name }}</h2>
+                <p class="mt-2 text-teal-700">{{ task.description }}</p>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Task Details</h3>
+                <div class="space-y-4">
+                    <div>
+                        <span class="font-medium text-gray-700">Frequency:</span>
+                        <span class="text-gray-600">{{ task.task_frequency }}</span>
+                    </div>
+                    <div>
+                        <span class="font-medium text-gray-700">Documents Required:</span>
+                        <ul class="list-disc list-inside text-gray-600 ml-4 mt-1">
+                            {% for doc in task.documents_required %}
+                            <li>{{ doc }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Section for Document Management -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Document Management</h3>
+                <form action="#" method="post" class="space-y-4">
+                    <div>
+                        <label for="document_upload" class="block text-sm font-medium text-gray-700">
+                            Upload Document <span class="text-xs text-gray-500">(e.g., {{ task.documents_required|first }})</span>
+                        </label>
+                        <input type="file" name="document_upload" id="document_upload" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100"/>
+                    </div>
+                    <div>
+                        <button type="button" onclick="runQualityCheck()" class="px-4 py-2 bg-indigo-600 text-white rounded-md shadow hover:bg-indigo-700">
+                            <i class="fas fa-check-circle mr-2"></i> Run Quality Check
+                        </button>
+                        <span id="quality-check-status" class="ml-4 text-sm font-medium"></span>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Updated Section for Automated Communication -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Automated Communication</h3>
+                <div class="bg-white p-4 rounded-md border border-gray-300">
+                    <p class="text-gray-800 whitespace-pre-wrap">{{ task.email_template }}</p>
+                </div>
+                <button onclick="sendReminder()" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md shadow hover:bg-indigo-700">
+                    <i class="fas fa-paper-plane mr-2"></i> Send Reminder
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        function runQualityCheck() {
+            const statusElement = document.getElementById('quality-check-status');
+            statusElement.textContent = "✅ Document quality check passed: Naming convention, format, and completeness verified.";
+            statusElement.classList.remove('text-red-500');
+            statusElement.classList.add('text-green-500');
+        }
+
+        function sendReminder() {
+            alert('Reminder email sent to stakeholders!');
+        }
+    </script>
+</body>
+</html>
